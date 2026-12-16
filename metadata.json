@@ -1,0 +1,6 @@
+{
+  "name": "Larder",
+  "description": "Turn leftover fridge and pantry ingredients into clear, cookable recipes with step-by-step guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

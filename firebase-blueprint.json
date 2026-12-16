@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "SavedRecipe": {
+      "title": "SavedRecipe",
+      "description": "A user-saved leftover recipe stored in their personal recipe box.",
+      "type": "object",
+      "properties": {
+        "recipeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "prepMinutes": { "type": "integer" },
+        "cookMinutes": { "type": "integer" },
+        "servings": { "type": "integer" },
+        "method": { "type": "string", "maxLength": 80 },
+        "usedLeftoversCount": { "type": "integer" },
+        "usedLeftovers": { "type": "array" },
+        "ingredients": { "type": "array" },
+        "steps": { "type": "array" },
+        "wasteSavingTip": { "type": "string", "maxLength": 600 },
+        "storageNote": { "type": "string", "maxLength": 600 },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "recipeId",
+        "ownerId",
+        "title",
+        "summary",
+        "prepMinutes",
+        "cookMinutes",
+        "servings",
+        "method",
+        "usedLeftoversCount",
+        "usedLeftovers",
+        "ingredients",
+        "steps",
+        "wasteSavingTip",
+        "storageNote",
+        "savedAt"
+      ]
+    },
+    "CookLog": {
+      "title": "CookLog",
+      "description": "A record of a cooked leftover meal used for tracking food weight and cost saved.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "recipeTitle": { "type": "string", "maxLength": 160 },
+        "leftoversUsedCount": { "type": "integer" },
+        "estimatedGramsSaved": { "type": "integer" },
+        "estimatedDollarsSaved": { "type": "number" },
+        "cookedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "logId",
+        "ownerId",
+        "recipeTitle",
+        "leftoversUsedCount",
+        "estimatedGramsSaved",
+        "estimatedDollarsSaved",
+        "cookedAt"
+      ]
+    },
+    "ShoppingItem": {
+      "title": "ShoppingItem",
+      "description": "A missing pantry or grocery ingredient added to the user's shopping checklist.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "item": { "type": "string", "maxLength": 160 },
+        "amount": { "type": "string", "maxLength": 80 },
+        "recipeTitle": { "type": "string", "maxLength": 160 },
+        "checked": { "type": "boolean" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "itemId",
+        "ownerId",
+        "item",
+        "amount",
+        "recipeTitle",
+        "checked",
+        "addedAt"
+      ]
+    },
+    "SharedRecipe": {
+      "title": "SharedRecipe",
+      "description": "An immutable public snapshot of a recipe shared by link with family or friends.",
+      "type": "object",
+      "properties": {
+        "shareId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "prepMinutes": { "type": "integer" },
+        "cookMinutes": { "type": "integer" },
+        "servings": { "type": "integer" },
+        "method": { "type": "string", "maxLength": 80 },
+        "usedLeftoversCount": { "type": "integer" },
+        "usedLeftovers": { "type": "array" },
+        "ingredients": { "type": "array" },
+        "steps": { "type": "array" },
+        "wasteSavingTip": { "type": "string", "maxLength": 600 },
+        "storageNote": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shareId",
+        "ownerId",
+        "authorName",
+        "title",
+        "summary",
+        "prepMinutes",
+        "cookMinutes",
+        "servings",
+        "method",
+        "usedLeftoversCount",
+        "usedLeftovers",
+        "ingredients",
+        "steps",
+        "wasteSavingTip",
+        "storageNote",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/savedRecipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/SavedRecipe" },
+      "description": "Private saved recipes owned by a signed-in user."
+    },
+    "/users/{userId}/cookLogs/{logId}": {
+      "schema": { "$ref": "#/entities/CookLog" },
+      "description": "Private meal-cooked logs for tracking estimated food weight and money saved."
+    },
+    "/users/{userId}/shoppingList/{itemId}": {
+      "schema": { "$ref": "#/entities/ShoppingItem" },
+      "description": "Private missing-ingredient shopping checklist items for a signed-in user."
+    },
+    "/sharedRecipes/{shareId}": {
+      "schema": { "$ref": "#/entities/SharedRecipe" },
+      "description": "Publicly readable (by direct ID) shared recipe snapshots created by authenticated users."
+    }
+  }
+}
